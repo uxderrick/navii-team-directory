@@ -35,7 +35,7 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 
 ## Checks
 
-Run `npm test`, `npm run typecheck` and `npm run build`. Run `npm start` to serve the build. Run `psql -X -v ON_ERROR_STOP=1 -f tests/access.sql` as an administrator **only in a disposable, empty local PostgreSQL cluster**. It creates mock Auth and Storage schemas and roles, then tests workspace separation, profile permissions and invite redemption.
+Run `npm test`, `npm run typecheck` and `npm run build`. For a sample build without Supabase, run `node --experimental-strip-types tests/initial-html.mjs` to check that all 12 profiles appear before JavaScript loads. Run `npm start` to serve the build. Run `psql -X -v ON_ERROR_STOP=1 -f tests/access.sql` as an administrator **only in a disposable, empty local PostgreSQL cluster**. It creates mock Auth and Storage schemas and roles, then tests workspace separation, profile permissions and invite redemption.
 
 Stars are device-local. Removing a photo unlinks it. Old uploads remain private in Storage and signed URLs expire after an hour. Plan cleanup and retention before using real staff photos. This starter does not send invitation emails or manage multiple workspaces per account.
 

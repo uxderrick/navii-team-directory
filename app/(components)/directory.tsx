@@ -13,8 +13,10 @@ import {
 import { db, type Space } from "../(lib)/data";
 import { filterPeople, type Person, empty } from "../(lib)/people";
 import { Portrait } from "./portrait";
-import Profile from "../(modals)/profile";
+import dynamic from "next/dynamic";
 import { Button } from "../../components/ui/button";
+const Profile = dynamic(() => import("../(modals)/profile"));
+
 export default function Directory({
   space,
   update,
@@ -22,12 +24,16 @@ export default function Directory({
   space: Space;
   update: (s: Space) => void;
 }) {
-  const [filters, setFilters] = useState(() =>
-    readFilters(new URL(location.href)),
-  );
+  const [filters, setFilters] = useState<Filters>({
+    q: "",
+    team: "",
+    only: false,
+    list: false,
+  });
   const { q, team, only, list } = filters;
   useEffect(() => {
     const restore = () => setFilters(readFilters(new URL(location.href)));
+    restore();
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
   }, []);
