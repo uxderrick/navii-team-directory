@@ -6,6 +6,15 @@ Deploy the 12-person Fern Studio demo without environment variables. To enable g
 
 Run a team directory with Next.js App Router, Navii and optional Supabase Auth, Postgres and Storage. The demo uses fictional people and stores edits and stars in this browser. Reset demo clears them.
 
+[Open the live demo](https://navii-team-directory.vercel.app) · [Try the Design team filter](https://navii-team-directory.vercel.app/?team=Design)
+
+<p>
+  <img src="docs/desktop.png" width="71%" alt="Fern Studio directory with a four-column grid of teammates" />
+  <img src="docs/mobile.png" width="24%" alt="Mobile directory with two columns, team filter and view controls" />
+</p>
+
+Search text, team, tab and view appear in the URL. Check the URL before sharing a search. Stars and local edits stay in your browser.
+
 ## Try it locally
 
 Use Node 22.24 or a compatible newer release. Run `npm ci`, then `npm run dev`. Visit http://localhost:3000. Open any demo profile to change the name, role, avatar style or photo. A stable ID keeps the same character when a name changes. Profession adds job artwork to the Classic character. Photos take priority.

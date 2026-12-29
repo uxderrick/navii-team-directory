@@ -1,5 +1,6 @@
 import { Select } from "../../components/ui/select";
 import * as Dialog from "@radix-ui/react-dialog";
+import { useDiscard } from "./use-discard";
 import { useState } from "react";
 import { X } from "lucide-react";
 import { Button } from "../../components/ui/button";
@@ -22,6 +23,11 @@ export default function Profile({ person, space, close, update }: Props) {
   const [link, invite] = useState("");
   const inviting = db && !person.id;
   const editable = !db || p.id === space.me;
+  const dirty = Object.keys(person).some(
+    (key) =>
+      key !== "id" && p[key as keyof Person] !== person[key as keyof Person],
+  );
+  const dismiss = useDiscard(dirty, busy, close);
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     wait(true);
@@ -39,7 +45,12 @@ export default function Profile({ person, space, close, update }: Props) {
         team: p.team.trim(),
         role: p.role.trim(),
       };
-      if (!clean.name) throw Error("Enter a name.");
+      if (!clean.name) {
+        e.currentTarget
+          .querySelector<HTMLInputElement>("input[required]")
+          ?.focus();
+        throw Error("Enter a name.");
+      }
       if (db) {
         await saveProfile(clean);
         const next = await loadSpace(space.me);
@@ -61,7 +72,7 @@ export default function Profile({ person, space, close, update }: Props) {
     }
   }
   return (
-    <Dialog.Root open onOpenChange={close}>
+    <Dialog.Root open onOpenChange={dismiss}>
       <Dialog.Portal>
         <Dialog.Overlay className="veil" />
         <Dialog.Content className="panel" aria-describedby={undefined}>

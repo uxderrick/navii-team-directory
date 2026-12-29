@@ -13,3 +13,12 @@ test("combines search, department and stars", () => {
   assert.equal(filterPeople(samples, "", "", []).length, 0);
   assert.equal(filterPeople(samples, "", "", null).length, 12);
 });
+
+import { filterUrl, readFilters } from "../app/(lib)/filters.ts";
+test("filter links round trip and keep unrelated URL state", () => {
+  const base = new URL("https://example.com/?ref=sample#directory");
+  const filters = { q: "Å & +", team: "Design", list: true, only: true };
+  const url = filterUrl(base, filters);
+  assert.deepEqual(readFilters(url), filters);
+  assert.equal(filterUrl(url, readFilters(base)).href, base.href);
+});
