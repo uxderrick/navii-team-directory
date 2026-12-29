@@ -1,3 +1,4 @@
+import { filterUrl, readFilters, type Filters } from "../(lib)/filters";
 import { Select } from "../../components/ui/select";
 import { useEffect, useState } from "react";
 import {
@@ -21,10 +22,23 @@ export default function Directory({
   space: Space;
   update: (s: Space) => void;
 }) {
-  const [q, query] = useState("");
-  const [team, filter] = useState("");
-  const [only, toggle] = useState(false);
-  const [list, layout] = useState(false);
+  const [filters, setFilters] = useState(() =>
+    readFilters(new URL(location.href)),
+  );
+  const { q, team, only, list } = filters;
+  useEffect(() => {
+    const restore = () => setFilters(readFilters(new URL(location.href)));
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
+  function change(patch: Partial<Filters>, replace = false) {
+    const next = { ...filters, ...patch };
+    const url = filterUrl(new URL(location.href), next);
+    if (url.href === location.href) return;
+    if (replace) history.replaceState(null, "", url);
+    else history.pushState(null, "", url);
+    setFilters(next);
+  }
   const [stars, save] = useState<string[]>([]);
   const [selected, open] = useState<Person | null>(null);
   const storageKey = "stars:" + space.me;
@@ -39,6 +53,9 @@ export default function Directory({
   ].sort();
   return (
     <>
+      <a className="skip" href="#directory">
+        Skip to content
+      </a>
       <header>
         <nav>
           <strong>
@@ -50,7 +67,7 @@ export default function Directory({
               <button
                 key={s}
                 aria-pressed={only === !!i}
-                onClick={() => toggle(!!i)}
+                onClick={() => change({ only: !!i })}
               >
                 {s}
               </button>
@@ -64,7 +81,7 @@ export default function Directory({
           </div>
         </nav>
       </header>
-      <main>
+      <main id="directory" tabIndex={-1}>
         <div className="heading">
           <h1>
             {only ? "Starred" : "People"} <sup>{people.length}</sup>
@@ -84,13 +101,13 @@ export default function Directory({
               placeholder="Search by name, role or location"
               aria-label="Search people"
               value={q}
-              onChange={(e) => query(e.target.value)}
+              onChange={(e) => change({ q: e.target.value }, true)}
             />
           </label>
           <Select
             value={team}
             aria-label="Team"
-            onChange={(e) => filter(e.target.value)}
+            onChange={(e) => change({ team: e.target.value })}
           >
             <option value="">All teams</option>
             {teams.map((t) => (
@@ -103,7 +120,7 @@ export default function Directory({
                 key={i}
                 aria-label={i ? "List view" : "Grid view"}
                 aria-pressed={list === !!i}
-                onClick={() => layout(!!i)}
+                onClick={() => change({ list: !!i })}
               >
                 <Icon size={18} />
               </button>
@@ -163,9 +180,7 @@ export default function Directory({
             <Button
               variant="outline"
               onClick={() => {
-                query("");
-                filter("");
-                toggle(false);
+                change({ q: "", team: "", only: false });
               }}
             >
               Show everyone
@@ -177,9 +192,15 @@ export default function Directory({
           {!db && (
             <button
               onClick={() => {
+                if (
+                  !window.confirm(
+                    "Reset the demo? This removes your edits, added profiles, photos and stars from this browser.",
+                  )
+                )
+                  return;
                 localStorage.removeItem("navii-demo");
                 localStorage.removeItem(storageKey);
-                location.reload();
+                location.replace(location.pathname);
               }}
             >
               Reset demo
@@ -194,9 +215,7 @@ export default function Directory({
           close={() => open(null)}
           update={(s) => {
             update(s);
-            filter("");
-            query("");
-            toggle(false);
+            change({ q: "", team: "", only: false }, true);
             open(null);
           }}
         />

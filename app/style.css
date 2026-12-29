@@ -2,6 +2,7 @@
   box-sizing: border-box;
 }
 :root {
+  scroll-padding-top: 92px;
   --ink: #192d26;
   --text: #61716b;
   --line: #e1e6e2;
@@ -149,8 +150,8 @@ html {
 }
 .account button,
 .mini {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   background: #f1e6ff;
   border-radius: 50%;
   overflow: hidden;
@@ -253,12 +254,12 @@ select {
 }
 .switch {
   margin-left: auto;
-  padding: 4px;
+  padding: 0;
   gap: 2px;
 }
 .switch button {
-  height: 36px;
-  width: 40px;
+  height: 44px;
+  width: 44px;
   border-radius: 9px;
   color: var(--text);
 }
@@ -453,8 +454,8 @@ footer button {
 }
 .close {
   position: absolute;
-  top: 26px;
-  right: 24px;
+  top: 16px;
+  right: 14px;
 }
 .panel h2 {
   letter-spacing: -0.04em;
@@ -522,8 +523,8 @@ form p {
   }
 }
 @media (max-width: 730px) {
-  html {
-    scroll-padding-top: 116px;
+  :root {
+    scroll-padding-top: 120px;
   }
   nav {
     flex-wrap: wrap;
@@ -550,7 +551,7 @@ form p {
   .button {
     font-size: 14px;
     padding: 0 12px;
-    height: 43px;
+    height: 46px;
   }
   .tools {
     flex-wrap: wrap;
@@ -578,8 +579,8 @@ form p {
   .grid .star {
     top: 6px;
     right: 6px;
-    height: 33px;
-    width: 33px;
+    height: 44px;
+    width: 44px;
   }
   .grid .bio {
     margin: 9px 0 0;
@@ -593,14 +594,14 @@ form p {
   }
   .rows .person {
     gap: 9px;
-    padding-right: 82px;
+    padding-right: 94px;
   }
   .rows .portrait {
     width: 45px;
     height: 45px;
   }
   .rows .star {
-    right: 38px;
+    right: 46px;
   }
   sup {
     font-size: 13px;
@@ -642,4 +643,42 @@ form p {
   padding: 12px;
   background: #fff5c8;
   text-align: center;
+}
+
+.skip {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 12px 18px;
+  background: white;
+  border-radius: 12px;
+  transform: translateY(-160%);
+}
+.skip:focus {
+  transform: none;
+}
+footer a,
+footer button,
+.close,
+.upload,
+.preview button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+@media (max-width: 730px), (pointer: coarse) {
+  .star,
+  .mail {
+    width: 44px;
+    height: 44px;
+  }
+  .rows .star,
+  .rows .mail {
+    top: calc(50% - 22px);
+  }
+  .select select {
+    font-size: 16px;
+  }
 }
