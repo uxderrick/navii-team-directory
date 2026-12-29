@@ -1,7 +1,7 @@
 import { Navii } from "@usenavii/react";
-import { useState } from "react";
+import { memo, useState } from "react";
 import type { Person } from "../(lib)/people";
-export function Portrait({ person: p }: { person: Person }) {
+export const Portrait = memo(function Portrait({ person: p }: { person: Person }) {
   const [failed, fail] = useState("");
   if (p.photo && failed !== p.photo)
     return (
@@ -30,4 +30,4 @@ export function Portrait({ person: p }: { person: Person }) {
       }
     />
   );
-}
+});

@@ -9,15 +9,15 @@ export type Space = {
   people: Person[];
   me: string;
 };
+export const sampleSpace: Space = {
+  title: "Fern Studio",
+  owner: true,
+  people: samples,
+  me: "ama",
+};
+
 export function demo(): Space {
-  return (
-    JSON.parse(localStorage.getItem("navii-demo") || "null") ?? {
-      title: "Fern Studio",
-      owner: true,
-      people: samples,
-      me: "ama",
-    }
-  );
+  return JSON.parse(localStorage.getItem("navii-demo") || "null") ?? sampleSpace;
 }
 export async function loadSpace(uid: string): Promise<Space | null> {
   const { data, error } = await db!.from("profiles").select("*").order("name");

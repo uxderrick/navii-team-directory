@@ -1,12 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
-import { db, demo, loadSpace, type Space } from "../(lib)/data";
+import { db, demo, loadSpace, sampleSpace, type Space } from "../(lib)/data";
 import Directory from "./directory";
 import { Button } from "../../components/ui/button";
 import { Navii } from "@usenavii/react";
 
 export default function Workspace() {
-  const [space, setSpace] = useState<Space | null>();
+  // Only fictional profiles can be included in the static HTML.
+  const [space, setSpace] = useState<Space | null | undefined>(
+    db ? undefined : sampleSpace,
+  );
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [code, setCode] = useState("");
